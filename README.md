@@ -1,0 +1,52 @@
+# GoodbyeDPI-Turkey-Tray
+
+Türkiye için DPI atlatma aracı **GoodbyeDPI**'ın Türkiye uyarlamasına, sistem tepsisinden (saat yanı) tek tıkla **aç/kapat** yapabilen küçük bir arayüz eklenmiş halidir.
+
+> **Bu bir fork'tur.** Kodun ve `.cmd` dosyalarının tamamı orijinal projelere aittir. Bu depoya benim eklediğim tek şey `gdpi-tray.ps1` ve `GoodbyeDPI Tray.vbs` dosyalarıdır (tepsi arayüzü). Diğer her şey aşağıdaki projelerden olduğu gibi alınmıştır.
+
+## Kaynak / Teşekkür
+
+- **GoodbyeDPI** — asıl proje, [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI)
+- **Türkiye uyarlaması** — [cagritaskn/GoodbyeDPI-Turkey](https://github.com/cagritaskn/GoodbyeDPI-Turkey)
+
+Lisans: **Apache 2.0**. Orijinal lisans ve bildirim dosyaları `licenses/` klasöründe olduğu gibi korunmuştur.
+
+---
+
+## Bu fork'a eklenen: Tepsi (Tray) arayüzü
+
+Orijinal projede GoodbyeDPI'ı açıp kapatmak için `.cmd` dosyalarını elle çalıştırmak gerekiyordu. Bu fork, GoodbyeDPI **Windows servisi olarak kuruluysa** onu saatinin yanındaki bir ikondan yönetmeni sağlar.
+
+### Kullanım
+
+1. Önce GoodbyeDPI'ı servis olarak kur: `service_install_dnsredir_turkey.cmd` dosyasına **sağ tık → Yönetici olarak çalıştır**. (Bu adım orijinal projeden, bir kez yapılır.)
+2. Ardından **`GoodbyeDPI Tray.vbs`** dosyasına çift tıkla. Saatinin yanında bir ikon çıkar.
+
+İkona **sağ tıkla**:
+
+- **Durum** satırı — açık mı kapalı mı gösterir
+- **Aç / Kapat** — servisi başlatır veya durdurur (Windows yönetici onayı ister)
+- **Windows ile birlikte başlat** — işaretlersen her açılışta tepsi ikonu hazır gelir
+- **Çıkış** — sadece tepsi arayüzünü kapatır (GoodbyeDPI'ı değil)
+
+İkona **çift tıklamak** da doğrudan aç/kapat yapar.
+
+İkon renkleri: 🟢 açık · 🔴 kapalı · 🟡 geçiş anı · ⚪ servis kurulu değil.
+
+### Notlar
+
+- Tepsi arayüzü GoodbyeDPI'ın **servis olarak kurulu** olmasını bekler. Servis kurulu değilse ikon gri görünür ve aç/kapat pasif olur.
+- Aç/kapat işlemi Windows servisi başlatıp durdurduğu için her seferinde yönetici (UAC) onayı çıkar. Bu normaldir.
+- Arayüz ek bir program kurmaz; Windows'un yerleşik PowerShell'ini kullanır.
+
+---
+
+## Orijinal kullanım (arayüzsüz)
+
+Tepsi arayüzünü kullanmak istemezsen orijinal yöntemler aynen geçerlidir. Ayrıntılı Türkçe anlatım için **`README-BENİ OKU.txt`** dosyasına bak. Kısaca:
+
+- **Servis olarak (önerilen):** `service_install_dnsredir_turkey.cmd` → yönetici olarak çalıştır. Her açılışta otomatik çalışır.
+- **Tek seferlik:** `turkey_dnsredir.cmd` → yönetici olarak çalıştır. Pencere kapanınca durur.
+- **Kaldırmak için:** `service_remove.cmd` → yönetici olarak çalıştır.
+
+> **Kaspersky uyarısı:** Kaspersky antivirüs GoodbyeDPI'ın çalışmasını engeller. Ayrıntı `README-BENİ OKU.txt` içinde.
