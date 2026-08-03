@@ -2,7 +2,7 @@
 
 Türkiye için DPI atlatma aracı **GoodbyeDPI**'ın Türkiye uyarlamasına, sistem tepsisinden (saat yanı) tek tıkla **aç/kapat** yapabilen küçük bir arayüz eklenmiş halidir.
 
-> **Bu bir fork'tur.** Kodun ve `.cmd` dosyalarının tamamı orijinal projelere aittir. Bu depoya benim eklediğim tek şey `gdpi-tray.ps1` ve `GoodbyeDPI Tray.vbs` dosyalarıdır (tepsi arayüzü). Diğer her şey aşağıdaki projelerden olduğu gibi alınmıştır.
+> **Bu bir fork'tur.** Kodun ve `.cmd` dosyalarının tamamı orijinal projelere aittir. Bu depoya benim eklediğim şeyler tepsi arayüzüdür: `GoodbyeDPI Tray.exe`, `gdpi-tray.ps1` ve `GoodbyeDPI Tray.vbs` (exe, `gdpi-tray.ps1`'in ps2exe ile derlenmiş halidir). Diğer her şey aşağıdaki projelerden olduğu gibi alınmıştır.
 
 ## Kaynak / Teşekkür
 
@@ -15,12 +15,25 @@ Lisans: **Apache 2.0**. Orijinal lisans ve bildirim dosyaları `licenses/` klas�
 
 ## Bu fork'a eklenen: Tepsi (Tray) arayüzü
 
-Orijinal projede GoodbyeDPI'ı açıp kapatmak için `.cmd` dosyalarını elle çalıştırmak gerekiyordu. Bu fork, GoodbyeDPI **Windows servisi olarak kuruluysa** onu saatinin yanındaki bir ikondan yönetmeni sağlar.
+Orijinal projede GoodbyeDPI'ı açıp kapatmak için `.cmd` dosyalarını elle çalıştırmak gerekiyordu. Bu fork, onu saatinin yanındaki bir ikondan yönetmeni sağlar — servis kurulu değilse arayüzden kurabilirsin de.
 
-### Kullanım
+### Kullanım (önerilen: exe)
 
-1. Önce GoodbyeDPI'ı servis olarak kur: `service_install_dnsredir_turkey.cmd` dosyasına **sağ tık → Yönetici olarak çalıştır**. (Bu adım orijinal projeden, bir kez yapılır.)
-2. Ardından **`GoodbyeDPI Tray.vbs`** dosyasına çift tıkla. Saatinin yanında bir ikon çıkar.
+1. **`GoodbyeDPI Tray.exe`** dosyasına çift tıkla. Saatinin yanında bir ikon çıkar.
+2. İkona **sağ tık → Profil (ayar) seç** → bir profil seç. Servis kurulu değilse bu adım onu kurar; kuruluysa açar.
+
+> **İlk çalıştırmada SmartScreen uyarısı çıkabilir** ("Windows bilgisayarınızı korudu"). Bu, exe imzasız olduğu için normaldir — **Ek bilgi → Yine de çalıştır** deyin. Windows bir kez sonra hatırlar. Güvenmiyorsanız aşağıdaki `.vbs`/`.ps1` yöntemini kullanabilirsiniz.
+
+<details>
+<summary><b>Alternatif: exe'siz kullanım (VBS / PowerShell)</b></summary>
+
+Exe çalıştırmak istemezsen aynı arayüzü doğrudan script olarak açabilirsin:
+
+- **`GoodbyeDPI Tray.vbs`** dosyasına çift tıkla — konsol penceresi göstermeden `gdpi-tray.ps1`'i başlatır.
+
+Bu yöntem ek bir program kurmaz; Windows'un yerleşik PowerShell'ini kullanır. Exe ile birebir aynı işlevi görür.
+
+</details>
 
 İkona **sağ tıkla**:
 
@@ -53,8 +66,9 @@ Bir profile tıklayınca arayüz servisi durdurur, siler ve seçilen ayarla yeni
 ### Notlar
 
 - Tepsi arayüzü GoodbyeDPI'ı **Windows servisi** olarak yönetir. Servis kurulu değilse **Profil (ayar) seç** menüsünden bir profil seçerek kurabilirsiniz.
-- Aç/kapat işlemi Windows servisi başlatıp durdurduğu için her seferinde yönetici (UAC) onayı çıkar. Bu normaldir.
-- Arayüz ek bir program kurmaz; Windows'un yerleşik PowerShell'ini kullanır.
+- Aç/kapat ve profil değiştirme işlemleri Windows servisini yönettiği için her seferinde yönetici (UAC) onayı çıkar. Bu normaldir.
+- Arayüzün kendisi yönetici olarak çalışmaz; yalnızca servis komutlarını yükseltir. Ek bir program da kurmaz.
+- `GoodbyeDPI Tray.exe`, `gdpi-tray.ps1`'in [ps2exe](https://github.com/MScholtes/PS2EXE) ile derlenmiş halidir. İçerik aynıdır; exe imzasız olduğu için ilk açılışta SmartScreen uyarısı verebilir.
 
 ---
 

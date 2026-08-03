@@ -9,9 +9,19 @@ Add-Type -AssemblyName System.Drawing
 $ServiceName = 'GoodbyeDPI'
 $ScExe = Join-Path $env:SystemRoot 'System32\sc.exe'
 
+# Uygulama klasorunu bul. .ps1 olarak calisirken $PSScriptRoot doludur;
+# ps2exe ile .exe'ye derlenince bos kalir, o yuzden exe'nin bulundugu klasoru kullan.
+$ProcPath = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+$IsCompiled = ($ProcPath -notmatch '(?i)\\(powershell|pwsh|wscript|cscript)\.exe$')
+$BaseDir =
+    if ($PSScriptRoot) { $PSScriptRoot }
+    elseif ($IsCompiled) { Split-Path -Parent $ProcPath }
+    elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    else { (Get-Location).Path }
+
 # Isletim sistemi mimarisine gore dogru goodbyedpi.exe yolu.
 $Arch = if ([Environment]::Is64BitOperatingSystem) { 'x86_64' } else { 'x86' }
-$ExePath = Join-Path $PSScriptRoot "$Arch\goodbyedpi.exe"
+$ExePath = Join-Path $BaseDir "$Arch\goodbyedpi.exe"
 
 # --- Ayar profilleri (turkey_dnsredir*.cmd dosyalarindaki argumanlar) ---
 $Profiles = @(
@@ -114,7 +124,7 @@ sc start "$ServiceName"
 
 # --- Baslangicta calistirma kisayolu ---
 $StartupLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'GoodbyeDPI Tray.lnk'
-$LauncherVbs = Join-Path $PSScriptRoot 'GoodbyeDPI Tray.vbs'
+$LauncherVbs = Join-Path $BaseDir 'GoodbyeDPI Tray.vbs'
 
 function Test-StartupEnabled { Test-Path -LiteralPath $StartupLnk }
 
@@ -123,9 +133,16 @@ function Set-StartupEnabled {
     if ($Enabled) {
         $shell = New-Object -ComObject WScript.Shell
         $lnk = $shell.CreateShortcut($StartupLnk)
-        $lnk.TargetPath = Join-Path $env:SystemRoot 'System32\wscript.exe'
-        $lnk.Arguments = '"' + $LauncherVbs + '"'
-        $lnk.WorkingDirectory = $PSScriptRoot
+        if ($IsCompiled) {
+            # Exe olarak calisiyorsa dogrudan exe'yi baslat.
+            $lnk.TargetPath = $ProcPath
+            $lnk.Arguments = ''
+        } else {
+            # .ps1 olarak calisiyorsa konsolsuz baslatan VBS uzerinden.
+            $lnk.TargetPath = Join-Path $env:SystemRoot 'System32\wscript.exe'
+            $lnk.Arguments = '"' + $LauncherVbs + '"'
+        }
+        $lnk.WorkingDirectory = $BaseDir
         $lnk.Description = 'GoodbyeDPI tepsi kontrolu'
         $lnk.Save()
     } elseif (Test-Path -LiteralPath $StartupLnk) {
