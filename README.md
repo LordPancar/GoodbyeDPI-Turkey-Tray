@@ -26,6 +26,7 @@ Orijinal projede GoodbyeDPI'ı açıp kapatmak için `.cmd` dosyalarını elle �
 
 - **Durum** satırı — açık mı kapalı mı gösterir
 - **Aç / Kapat** — servisi başlatır veya durdurur (Windows yönetici onayı ister)
+- **Profil (ayar) seç** — farklı GoodbyeDPI ayarları arasında geçiş yapar (aşağıya bakın)
 - **Windows ile birlikte başlat** — işaretlersen her açılışta tepsi ikonu hazır gelir
 - **Çıkış** — sadece tepsi arayüzünü kapatır (GoodbyeDPI'ı değil)
 
@@ -33,9 +34,25 @@ Orijinal projede GoodbyeDPI'ı açıp kapatmak için `.cmd` dosyalarını elle �
 
 İkon renkleri: 🟢 açık · 🔴 kapalı · 🟡 geçiş anı · ⚪ servis kurulu değil.
 
+### Profil (ayar) seçme
+
+Her internet servis sağlayıcısı (ISS) farklı bir DPI yöntemi kullandığından, tek bir ayar herkeste çalışmaz. Sağ tık menüsündeki **Profil (ayar) seç** alt menüsü, `turkey_dnsredir*.cmd` dosyalarındaki 7 farklı ayarı sunar:
+
+| # | Profil | Argümanlar |
+|---|--------|-----------|
+| 1 | Varsayılan | `-5 --set-ttl 5` + Yandex DNS |
+| 2 | Sadece TTL 3 | `--set-ttl 3` |
+| 3 | Basit | `-5` |
+| 4 | TTL 3 + DNS | `--set-ttl 3` + Yandex DNS |
+| 5 | (-5) + DNS | `-5` + Yandex DNS |
+| 6 | (-9) + DNS | `-9` + Yandex DNS |
+| 7 | Agresif | `-9` |
+
+Bir profile tıklayınca arayüz servisi durdurur, siler ve seçilen ayarla yeniden kurup başlatır — hepsi **tek yönetici (UAC) onayıyla**. Aktif profil menüde işaretli (✓) görünür. Servis hiç kurulu değilse bir profil seçmek onu kurar. Hangisinin işe yaradığını bulmak için sırayla deneyebilirsiniz (örn. `1 → 3 → 7 → 5 → 6`).
+
 ### Notlar
 
-- Tepsi arayüzü GoodbyeDPI'ın **servis olarak kurulu** olmasını bekler. Servis kurulu değilse ikon gri görünür ve aç/kapat pasif olur.
+- Tepsi arayüzü GoodbyeDPI'ı **Windows servisi** olarak yönetir. Servis kurulu değilse **Profil (ayar) seç** menüsünden bir profil seçerek kurabilirsiniz.
 - Aç/kapat işlemi Windows servisi başlatıp durdurduğu için her seferinde yönetici (UAC) onayı çıkar. Bu normaldir.
 - Arayüz ek bir program kurmaz; Windows'un yerleşik PowerShell'ini kullanır.
 
